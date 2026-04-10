@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anima-rottweiler"
+version = "0.1.0"
+description = "ANIMA ROTTWEILER — Strong Baseline: Multi-UAV Tracking via YOLOv12 with BoT-SORT-ReID"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "torchvision",
+    "ultralytics>=8.3",
+    "numpy",
+    "opencv-python-headless",
+    "pydantic>=2.0",
+    "pydantic-settings",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.10", "mlx-nn"]
+dev = ["pytest", "ruff", "pre-commit"]

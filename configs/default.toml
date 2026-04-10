@@ -1,0 +1,30 @@
+[project]
+name = "anima_rottweiler"
+codename = "ROTTWEILER"
+wave = 10
+theme = "WARDOG"
+
+[paper]
+title = "Strong Baseline: Multi-UAV Tracking via YOLOv12 with BoT-SORT-ReID"
+arxiv_id = "2503.17237"
+github = "https://github.com/wish44165/YOLOv12-BoT-SORT-ReID"
+
+[compute]
+backend = "auto"  # mlx | cuda | auto
+batch_size_mlx = 4
+batch_size_cuda = 16
+
+[yolo26]
+# MANDATORY: All YOLO-based detection uses YOLO26 (Ultralytics Jan 2026)
+model = "yolo26m.pt"
+finetuned = "yolo26m-uav.pt"
+imgsz = 640
+
+[training]
+epochs = 100
+lr = 0.001
+optimizer = "musgd"  # YOLO26 default
+
+[paths]
+dataset_volume = "/Volumes/AIFlowDev/RobotFlowLabs/datasets/"
+papers = "/Volumes/AIFlowDev/RobotFlowLabs/papers/"
